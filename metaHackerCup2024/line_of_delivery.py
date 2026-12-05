@@ -1,7 +1,6 @@
 import bisect
-from sortedcontainers import SortedList
 
-FILE_PATH = "line_of_delivery_part_2_sample_input.txt"
+FILE_PATH = "line_of_delivery_part_2_input.txt"
 
 
 def solve_problem_1(E_i_s, G):
@@ -46,7 +45,17 @@ def solve_problem_2_bruteforce(E_i_s):
         # The stones on the right, which don't move retain their position
         new_positions.extend(positions[i:])
         positions = new_positions
+    print(positions)
     return get_nearest_stone_from_final_pos(positions, _G)
+
+
+def solve_problem_2(E_i_s, G):
+    D = [e_i + i for i, e_i in enumerate(E_i_s)]
+    D.sort()
+    N = len(E_i_s)
+    A = [d - (N - 1 - i) for i, d in enumerate(D)]
+    # print(f"{D=}, {A=}")
+    return get_nearest_stone_from_final_pos(A, G)
 
 
 with open(FILE_PATH) as f:
@@ -55,5 +64,7 @@ with open(FILE_PATH) as f:
         _N, _G = map(int, f.readline().split())
         _E_i_s = list(map(int, (f.readline() for n in range(_N))))
         # print(f"Original positions are {_E_i_s}")
-        solution_val, solution_index = solve_problem_2_bruteforce(_E_i_s)
+        # solution_val, solution_index = solve_problem_2_bruteforce(_E_i_s)
+        # print(f"Case #{t + 1}:, {_E_i_s=}")
+        solution_val, solution_index = solve_problem_2(_E_i_s, _G)
         print(f"Case #{t + 1}: {solution_index} {solution_val}")
